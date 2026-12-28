@@ -134,12 +134,12 @@ def usage_card(summary: dict[str, Any]) -> Card | None:
                 range=R._window_title_time(window),
                 meters=[
                     Meter(
-                        "Quota",
+                        "Remaining",
                         used,
-                        R._percent(used),
-                        f"{R._percent(max(0, 100 - used))} left",
+                        R._percent(max(0, 100 - used)),
+                        f"{R._window_remaining(window, now)} left",
                         pace=progress,
-                        time_note=f"Time {R._percent(progress)} · {R._window_remaining(window, now)} left",
+                        time_note=f"Used {R._percent(used)} · Time {R._percent(progress)}",
                     ),
                 ],
                 users=users,
