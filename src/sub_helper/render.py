@@ -81,13 +81,15 @@ def _generated_dt(summary: dict[str, Any]) -> datetime:
     return datetime.now(tz)
 
 
-def _window_title_time(window: dict[str, Any]) -> str:
+def _window_title_time(window: dict[str, Any], *, include_time: bool = False) -> str:
     start = _dt(window.get("window_start"))
     end = _dt(window.get("window_end"))
     if not start or not end:
         return "n/a"
     if str(window.get("window_kind") or "") == "5h":
         return f"{start.strftime('%H:%M')} → {end.strftime('%H:%M')}"
+    if include_time:
+        return f"{start.strftime('%m-%d %H:%M')} → {end.strftime('%m-%d %H:%M')}"
     return f"{start.strftime('%m-%d')} → {end.strftime('%m-%d')}"
 
 
@@ -139,7 +141,7 @@ def render_window_title(kind: str, window: dict[str, Any]) -> str:
     else:
         label = f"Codex {kind} 窗口"
     spaces = " " * max(3, 18 - display_width(label))
-    return f"<b>{label}</b>{spaces}(<code>{_window_title_time(window)}</code>)"
+    return f"<b>{label}</b>{spaces}(<code>{_window_title_time(window, include_time=True)}</code>)"
 
 
 def render_window(window: dict[str, Any], now: datetime) -> list[str]:

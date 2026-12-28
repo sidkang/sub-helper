@@ -131,7 +131,7 @@ def usage_card(summary: dict[str, Any]) -> Card | None:
         sections.append(
             UsageSection(
                 title=_window_label(window),
-                range=R._window_title_time(window),
+                range=R._window_title_time(window, include_time=True),
                 meters=[
                     Meter(
                         "Remaining",
