@@ -1,0 +1,14 @@
+[tools]
+python = "3.13"
+uv = "latest"
+
+[env]
+UV_PREVIEW_FEATURES = "centralized-project-envs"
+
+[tasks.test]
+description = "Run unit test suite"
+run = "uv run python -m unittest discover -s tests -v"
+
+[tasks.check]
+description = "Compile check and run unit tests"
+run = "uv run python -m compileall -q src tests && uv run python -m unittest discover -s tests -v"

@@ -1,0 +1,17 @@
+.git
+.jj
+.github
+.venv
+__pycache__
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+tests
+tools
+README.md
+AGENTS.md
+mise.toml

@@ -1,0 +1,149 @@
+# Codex model price card (USD and subscription credits per 1M tokens).
+# Add a model by appending a [[models]] block. Put longer match prefixes before
+# shorter ones (e.g. gpt-6.1-sol before gpt-6-sol, gpt-image-2.5 before gpt-image-2).
+#
+# fast = true
+#     Generates "<id>:fast" at standard * fast_multiplier (default 2.5;
+#     individual models can override fast_multiplier, e.g. 2.0 for 6.2/6.3).
+# long = "gpt"
+#     When total input tokens exceed long_context_tokens, API USD scales
+#     input/cached_input by 2x and output by 1.5x. Credits do not scale.
+# kind = "image"
+#     Splits into "<id>:image" and "<id>:text" based on request_path.
+
+fast_multiplier = 2.5
+long_context_tokens = 272000
+
+[[models]]
+id = "gpt-5.6-luna"
+match = ["gpt-5.6-luna"]
+fast = true
+long = "gpt"
+api = { input = 0.2, cached_input = 0.02, output = 1.2 }
+credits = { input = 5.0, cached_input = 0.5, output = 30.0 }
+
+[[models]]
+id = "gpt-5.6-terra"
+match = ["gpt-5.6-terra"]
+fast = true
+long = "gpt"
+api = { input = 2.0, cached_input = 0.2, output = 12.0 }
+credits = { input = 50.0, cached_input = 5.0, output = 300.0 }
+
+[[models]]
+id = "gpt-5.6-sol"
+match = ["gpt-5.6-sol"]
+fast = true
+long = "gpt"
+api = { input = 5.0, cached_input = 0.5, output = 30.0 }
+credits = { input = 125.0, cached_input = 12.5, output = 750.0 }
+
+[[models]]
+id = "gpt-6-luna"
+match = ["gpt-6-luna"]
+fast = true
+long = "gpt"
+api = { input = 0.10, cached_input = 0.01, output = 0.50 }
+credits = { input = 2.5, cached_input = 0.25, output = 12.5 }
+
+[[models]]
+id = "gpt-6.2-astra"
+match = ["gpt-6.2-astra"]
+fast = true
+fast_multiplier = 2.0
+long = "gpt"
+api = { input = 8.0, cached_input = 0.40, output = 40.0 }
+credits = { input = 200.0, cached_input = 10.0, output = 1000.0 }
+
+[[models]]
+id = "gpt-6.3-astra"
+match = ["gpt-6.3-astra"]
+fast = true
+fast_multiplier = 2.0
+long = "gpt"
+api = { input = 8.0, cached_input = 0.40, output = 40.0 }
+credits = { input = 200.0, cached_input = 10.0, output = 1000.0 }
+
+[[models]]
+id = "gpt-6.2-sol"
+match = ["gpt-6.2-sol"]
+fast = true
+fast_multiplier = 2.0
+long = "gpt"
+api = { input = 2.0, cached_input = 0.10, output = 10.0 }
+credits = { input = 50.0, cached_input = 2.5, output = 250.0 }
+
+[[models]]
+id = "gpt-6.1-terra"
+match = ["gpt-6.1-terra"]
+fast = true
+long = "gpt"
+api = { input = 1.0, cached_input = 0.05, output = 5.0 }
+credits = { input = 25.0, cached_input = 1.25, output = 125.0 }
+
+[[models]]
+id = "gpt-6.1-sol"
+match = ["gpt-6.1-sol"]
+fast = true
+long = "gpt"
+api = { input = 2.0, cached_input = 0.10, output = 10.0 }
+credits = { input = 50.0, cached_input = 2.5, output = 250.0 }
+
+[[models]]
+id = "gpt-6-sol"
+match = ["gpt-6-sol"]
+fast = true
+long = "gpt"
+api = { input = 2.0, cached_input = 0.20, output = 10.0 }
+credits = { input = 50.0, cached_input = 5.0, output = 250.0 }
+
+[[models]]
+id = "gpt-6-astra"
+match = ["gpt-6-astra", "gpt-6-astro"]
+fast = true
+api = { input = 10.0, cached_input = 1.0, output = 50.0 }
+credits = { input = 250.0, cached_input = 25.0, output = 1250.0 }
+
+[[models]]
+id = "gpt-image-2.5-sunburst"
+match = ["gpt-image-2.5-sunburst"]
+kind = "image"
+api = { image = { input = 8.0, cached_input = 2.0, output = 30.0 }, text = { input = 5.0, cached_input = 1.25, output = 0.0 } }
+credits = { image = { input = 200.0, cached_input = 50.0, output = 750.0 }, text = { input = 125.0, cached_input = 31.25, output = 250.0 } }
+
+[[models]]
+id = "gpt-image-2.5-flare"
+match = ["gpt-image-2.5-flare"]
+kind = "image"
+api = { image = { input = 8.0, cached_input = 2.0, output = 30.0 }, text = { input = 5.0, cached_input = 1.25, output = 0.0 } }
+credits = { image = { input = 200.0, cached_input = 50.0, output = 750.0 }, text = { input = 125.0, cached_input = 31.25, output = 250.0 } }
+
+[[models]]
+id = "gpt-image-2.5"
+match = ["gpt-image-2.5"]
+kind = "image"
+api = { image = { input = 8.0, cached_input = 2.0, output = 30.0 }, text = { input = 5.0, cached_input = 1.25, output = 0.0 } }
+credits = { image = { input = 200.0, cached_input = 50.0, output = 750.0 }, text = { input = 125.0, cached_input = 31.25, output = 250.0 } }
+
+[[models]]
+id = "gpt-image-2"
+match = ["gpt-image-2"]
+kind = "image"
+api = { image = { input = 8.0, cached_input = 2.0, output = 30.0 }, text = { input = 5.0, cached_input = 1.25, output = 0.0 } }
+credits = { image = { input = 200.0, cached_input = 50.0, output = 750.0 }, text = { input = 125.0, cached_input = 31.25, output = 250.0 } }
+
+# Pre-2026-07-31 rates for historical logs. Overrides standard tier only.
+[[legacy]]
+id = "gpt-5.6-luna"
+api = { input = 1.0, cached_input = 0.1, output = 6.0 }
+credits = { input = 25.0, cached_input = 2.5, output = 150.0 }
+
+[[legacy]]
+id = "gpt-5.6-terra"
+api = { input = 2.5, cached_input = 0.25, output = 15.0 }
+credits = { input = 62.5, cached_input = 6.25, output = 375.0 }
+
+[[legacy]]
+id = "gpt-5.6-sol"
+api = { input = 5.0, cached_input = 0.5, output = 30.0 }
+credits = { input = 125.0, cached_input = 12.5, output = 750.0 }

@@ -1,0 +1,22 @@
+[project]
+name = "sub-helper"
+version = "0.2.0"
+description = "Codex subscription usage meter and Telegram bot backed by New API and CLIProxyAPI HTTP APIs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pillow==12.3.0",
+]
+
+[project.scripts]
+sub-helper = "sub_helper.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sub_helper = ["fonts/*", "templates/*", "model_prices.toml"]
