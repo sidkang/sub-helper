@@ -1,4 +1,4 @@
-"""View model for the PNG cards.
+"""View model for the /usage and /cost PNG cards.
 
 Built from the same inputs as render.render_usage / render.render_cost and reuses
 their helpers so the numbers in the image match the text fallback exactly.
@@ -13,16 +13,6 @@ from sub_helper import render as R
 
 
 @dataclass(frozen=True)
-class Meter:
-    label: str
-    percent: float
-    value: str
-    detail: str
-    pace: float
-    time_note: str
-
-
-@dataclass(frozen=True)
 class UserMeter:
     name: str
     percent: float
@@ -34,7 +24,10 @@ class UserMeter:
 class UsageSection:
     title: str
     range: str
-    meters: list[Meter]
+    remaining_pct: float
+    used_pct: float
+    remaining_time: str
+    time_elapsed_pct: float
     users: list[UserMeter]
     hidden_users: int = 0
 
@@ -125,23 +118,18 @@ def usage_card(summary: dict[str, Any]) -> Card | None:
     now = R._generated_dt(summary)
     sections: list[UsageSection] = []
     for window in windows:
-        used = float(window.get("used_percent") or 0)
-        progress = R._window_progress_percent(window, now)
+        used = max(0.0, min(100.0, float(window.get("used_percent") or 0.0)))
+        remaining = max(0.0, 100.0 - used)
+        elapsed = R._window_progress_percent(window, now)
         users, hidden = _users(summary, window)
         sections.append(
             UsageSection(
                 title=_window_label(window),
                 range=R._window_title_time(window, include_time=True),
-                meters=[
-                    Meter(
-                        "Remaining",
-                        used,
-                        R._percent(max(0, 100 - used)),
-                        f"{R._window_remaining(window, now)} left",
-                        pace=progress,
-                        time_note=f"Used {R._percent(used)} · Time {R._percent(progress)}",
-                    ),
-                ],
+                remaining_pct=remaining,
+                used_pct=used,
+                remaining_time=R._window_remaining(window, now),
+                time_elapsed_pct=elapsed,
                 users=users,
                 hidden_users=hidden,
             )

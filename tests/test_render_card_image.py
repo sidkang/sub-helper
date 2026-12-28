@@ -55,9 +55,8 @@ class RenderCardImageTests(unittest.TestCase):
         ucard = usage_card(summary)
         self.assertIsNotNone(ucard)
         self.assertRegex(ucard.sections[0].range, r"^\d{2}-\d{2} \d{2}:\d{2} → \d{2}-\d{2} \d{2}:\d{2}$")
-        self.assertEqual(ucard.sections[0].meters[0].label, "Remaining")
-        self.assertEqual(ucard.sections[0].meters[0].value, "67.50%")
-        self.assertIn("Used 32.50% · Time ", ucard.sections[0].meters[0].time_note)
+        self.assertAlmostEqual(ucard.sections[0].remaining_pct, 67.5)
+        self.assertAlmostEqual(ucard.sections[0].used_pct, 32.5)
         self.assertEqual(ucard.sections[0].users[0].over, True)
         self.assertEqual(ucard.sections[0].users[1].name, "user #99")
 
