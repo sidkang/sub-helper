@@ -138,11 +138,12 @@ class NewApiClient:
         """
         fetched = 0
         for page in range(1, max_pages + 1):
+            # Omit `channel` from the query so New API's SQLite uses idx_created_at_type
+            # (sub-millisecond) instead of scanning all historical rows via idx_logs_channel_id.
             payload = self._get_json(
                 "/api/log/",
                 params={
                     "type": 2,
-                    "channel": channel_id,
                     "start_timestamp": max(0, int(start_timestamp)),
                     "p": page,
                     "page_size": page_size,
@@ -167,6 +168,12 @@ class NewApiClient:
                 row = dict(item)
                 if "channel_id" not in row and "channel" in row:
                     row["channel_id"] = row["channel"]
+                try:
+                    row_channel_id = int(row.get("channel_id") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if row_channel_id != channel_id:
+                    continue
                 batch.append(row)
             if batch:
                 yield batch

@@ -77,6 +77,7 @@ class NewApiClientTests(unittest.TestCase):
         calls: list[int] = []
 
         def fake_request(method: str, url: str, *, headers=None, params=None, json_body=None, timeout=60):
+            self.assertNotIn("channel", params)
             calls.append(params["p"])
             return pages[params["p"]]
 
@@ -86,6 +87,27 @@ class NewApiClientTests(unittest.TestCase):
         self.assertEqual(calls, [1, 2])
         self.assertEqual([r["id"] for r in rows], [103, 104, 105])
         self.assertTrue(all(r["channel_id"] == 7 for r in rows))
+
+    def test_fetch_logs_filters_other_channels_client_side(self) -> None:
+        def fake_request(method: str, url: str, *, headers=None, params=None, json_body=None, timeout=60):
+            return (
+                200,
+                {
+                    "success": True,
+                    "data": {
+                        "items": [
+                            {"id": 50, "channel": 9, "created_at": 2000},
+                            {"id": 49, "channel": 7, "created_at": 1999},
+                        ]
+                    },
+                },
+                "",
+            )
+
+        client = NewApiClient("http://127.0.0.1:3000", "tok")
+        with patch("sub_helper.newapi.request_json", side_effect=fake_request):
+            rows = client.fetch_logs(7, after_id=0, start_timestamp=1000, page_size=10)
+        self.assertEqual([r["id"] for r in rows], [49])
 
     def test_iter_log_pages_respects_server_page_size_and_raises_on_max_pages(self) -> None:
         # Server caps page_size at 1 even though client requested 100.
